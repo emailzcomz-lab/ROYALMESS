@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Royal Mess by Farook Kodi</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes"> 
+  <meta name="theme-color" content="#4361ee">
+
+  <script type="application/json" id="pwa-manifest">
+    {
+      "name": "Royal Mess by Farook Kodi",
+      "short_name": "Royal Mess",
+      "description": "Offline Mess and Expense Split Calculator.",
+      "start_url": "/FAROOK.html",
+      "display": "standalone",
+      "background_color": "#ffffff",
+      "theme_color": "#4361ee",
+      "icons": [
+        {"src": "/icon-192.jpg", "sizes": "192x192", "type": "image/jpeg"},
+        {"src": "/icon-512.jpg", "sizes": "512x512", "type": "image/jpeg"}
+      ]
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #7209b7;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #f8961e;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-400: #ced4da;
+      --gray-500: #adb5bd;
+      --gray-600: #6c757d;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --gray-900: #212529;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      --box-shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: var(--gray-900);
+      padding: 20px;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+    }
+
+    .container:hover {
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 25px;
+    }
+
+    .instructions {
+      background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--primary);
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    .instructions strong {
+      color: var(--primary);
+    }
+
+    .instructions em {
+      color: var(--secondary);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .form-control {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: var(--transition);
+      background-color: white;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    th {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 16px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--gray-200);
+      background-color: white;
+      transition: var(--transition);
+    }
+
+    tr:hover td {
+      background-color: var(--gray-100);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+      box-shadow: 0 4px 10px rgba(67, 97, 238, 0.2);
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--gray-700);
+      border: 2px solid var(--gray-300);
+      box-shadow: none;
+    }
+
+    button.ghost:hover {
+      background: var(--gray-100);
+      border-color: var(--gray-400);
+    }
+
+    button.remove {
+      background: var(--danger);
+      padding: 8px 12px;
+      font-size: 12px;
+      box-shadow: 0 3px 8px rgba(247, 37, 133, 0.2);
+    }
+
+    button.remove:hover {
+      background: #e11570;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .button-group button:last-child {
+      margin-left: auto;
+      background: linear-gradient(135deg, var(--secondary), #5a189a);
+    }
+
+    .button-group button:last-child:hover {
+      background: linear-gradient(135deg, #6519b8, #4a148c);
+    }
+
+    .summary {
+      margin-top: 30px;
+      padding: 25px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .report-card {
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .report-header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed var(--gray-300);
+    }
+
+    .report-header h2 {
+      margin: 0;
+      color: var(--dark);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .logic-box {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      border: 1px solid #d1e3ff;
+      border-left: 4px solid var(--primary);
+    }
+
+    .logic-box strong {
+      color: var(--primary);
+    }
+
+    .highlight {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    #reportTable tfoot {
+      background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+      font-weight: 700;
+    }
+
+    #reportTable tfoot td {
+      border-bottom: none;
+      padding: 16px 12px;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .export-buttons button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .export-buttons button:nth-child(1) {
+      background: linear-gradient(135deg, #4cc9f0, #4895ef);
+    }
+
+    .export-buttons button:nth-child(2) {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+    }
+
+    .export-buttons button:nth-child(3) {
+      background: linear-gradient(135deg, #f8961e, #f3722c);
+    }
+
+    .export-buttons button:nth-child(4) {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      
+      .container {
+        padding: 20px;
+      }
+      
+      .input-group {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .form-control {
+        width: 100%;
+      }
+      
+      th, td {
+        padding: 12px 8px;
+        font-size: 13px;
+      }
+      
+      .button-group, .export-buttons {
+        flex-direction: column;
+      }
+      
+      .button-group button:last-child {
+        margin-left: 0;
+      }
+    }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    .status-get {
+      background-color: rgba(76, 201, 240, 0.15);
+      color: #0d8abc;
+    }
+
+    .status-pay {
+      background-color: rgba(247, 37, 133, 0.15);
+      color: #c2185b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-receipt"></i> Royal Mess Monthly Report</h1>
+    <p class="subtitle">Calculate and split mess expenses with fixed charges and daily rates</p>
+
+    <div class="instructions">
+      <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+        <i class="fas fa-info-circle" style="color: var(--primary); margin-top: 2px;"></i>
+        <div>
+          <strong>How to use:</strong><br>
+          1. Add members with their details.<br>
+          2. If a member pays a <strong>Fixed Charge</strong> (e.g., guest fee), enter it in the "Fixed Charge" column. Their days will be ignored for daily rate calculation.<br>
+          3. <em>Calculation Logic:</em> <strong>(Total Spent - Fixed Charges) / Remaining Days = Rate per Day</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <div class="form-control">
+        <label><i class="fas fa-calendar-alt"></i> Month / Report Title</label>
+        <input id="reportTitle" type="text" placeholder="e.g. June 2025 Mess Report" value="Royal Mess Report - 2025">
+      </div>
+      <div class="form-control">
+        <label><i class="fas fa-chart-pie"></i> Split Mode</label>
+        <select id="splitMode">
+          <option value="byDays">By Days (Fair Share)</option>
+          <option value="equal">Equal Split (Per Person)</option>
+        </select>
+      </div>
+      <div class="form-control">
+        <label><i class="fas fa-edit"></i> Manual Total (Optional)</label>
+        <input id="manualTotal" type="number" placeholder="Override Sum">
+      </div>
+    </div>
+
+    <table id="membersTable">
+      <thead>
+        <tr>
+          <th><i class="fas fa-user"></i> Name</th>
+          <th style="width:15%"><i class="fas fa-calendar-day"></i> Days</th>
+          <th><i class="fas fa-money-bill-wave"></i> Spent (AED)</th>
+          <th style="width:15%"><i class="fas fa-fixed"></i> Fixed Charge (AED)</th>
+          <th style="width:100px"><i class="fas fa-cog"></i> Action</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+      </tbody>
+    </table>
+
+    <div class="button-group">
+      <button id="addRowBtn"><i class="fas fa-user-plus"></i> Add Member</button>
+      <button class="ghost" id="saveDataBtn"><i class="fas fa-save"></i> Save Data</button>
+      <button class="ghost" id="loadDataBtn"><i class="fas fa-sync-alt"></i> Load Last Saved</button>
+      <button class="ghost" id="clearBtn"><i class="fas fa-trash-alt"></i> Clear All</button>
+      <button id="calcBtn"><i class="fas fa-calculator"></i> Generate Report</button>
+    </div>
+
+    <div class="summary" id="summaryBox" style="display:none">
+      <div class="report-card" id="reportCard">
+        <div class="report-header">
+          <h2 id="titlePreview">Royal Mess Report - 2025</h2>
+          <div class="subtitle" id="subtitlePreview"></div>
+        </div>
+
+        <div class="logic-box">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <i class="fas fa-calculator" style="color: var(--primary); font-size: 18px;"></i>
+            <strong style="font-size: 16px;">Calculation Logic</strong>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <div>
+              <span style="color: var(--gray-600);">Total Spent:</span><br>
+              <strong style="font-size: 18px;">AED <span id="logicTotal">0</span></strong>
+            </div>
+            <div>
+              <span style="color: var(--gray-600);">Less Fixed Earnings:</span><br>
+              <strong style="font-size: 18px;">- AED <span id="logicFixed">0</span></strong>
+            </div>
+            <div>
+              <span style="color: var(--gray-600);">Net Shared Amount:</span><br>
+              <strong style="font-size: 18px; color: var(--primary);">AED <span id="logicNet">0</span></strong>
+            </div>
+            <div>
+              <span style="color: var(--gray-600);">Divided by <span id="logicDays">0</span> days</span><br>
+              <strong style="font-size: 18px; color: var(--secondary);">= AED <span id="logicRate" class="highlight">0</span> / day</strong>
+            </div>
+          </div>
+        </div>
+
+        <table id="reportTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Days</th>
+              <th>Spent</th>
+              <th>Charge Type</th>
+              <th>Final Charge</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2"><strong>Totals</strong></td>
+              <td id="totalSpent"><strong>0.00</strong></td>
+              <td></td>
+              <td id="totalCharged"><strong>0.00</strong></td>
+              <td id="totalBalances"><strong>0.00</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="export-buttons">
+          <button id="downloadImg"><i class="fas fa-image"></i> Download Image</button>
+          <button id="shareText"><i class="fab fa-whatsapp"></i> Share to WhatsApp</button>
+          <button id="copyCsv" class="ghost"><i class="fas fa-file-csv"></i> Export CSV</button>
+          <button id="downloadPdf"><i class="fas fa-file-pdf"></i> Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const { jsPDF } = window.jspdf;
+    
+    const tbody = document.getElementById('tbody');
+    const reportTbody = document.getElementById('reportTbody');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const calcBtn = document.getElementById('calcBtn');
+    const summaryBox = document.getElementById('summaryBox');
+    const titlePreview = document.getElementById('titlePreview');
+    const subtitlePreview = document.getElementById('subtitlePreview');
+    const reportTitle = document.getElementById('reportTitle');
+    const splitMode = document.getElementById('splitMode');
+    const manualTotal = document.getElementById('manualTotal');
+
+    // === NEW ELEMENTS FOR SAVE/LOAD ===
+    const saveDataBtn = document.getElementById('saveDataBtn');
+    const loadDataBtn = document.getElementById('loadDataBtn');
+    // ==================================
+    
+    // Logic Display Elements
+    const logicTotal = document.getElementById('logicTotal');
+    const logicFixed = document.getElementById('logicFixed');
+    const logicNet = document.getElementById('logicNet');
+    const logicDays = document.getElementById('logicDays');
+    const logicRate = document.getElementById('logicRate');
+
+    // Totals Elements
+    const totalSpentEl = document.getElementById('totalSpent');
+    const totalChargedEl = document.getElementById('totalCharged');
+    const totalBalancesEl = document.getElementById('totalBalances');
+
+    function escapeHtml(s){ 
+      if (!s) return '';
+      return String(s).replaceAll('<','&lt;').replaceAll('>','&gt;'); 
+    }
+
+    function addRow(name='', days=30, spent=0, fixed=0){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input class="name" type="text" value="${escapeHtml(name)}" placeholder="Name"></td>
+        <td><input class="days" type="number" min="0" value="${days}"></td>
+        <td><input class="spent" type="number" min="0" step="0.01" value="${spent}" placeholder="0.00"></td>
+        <td><input class="fixed" type="number" min="0" step="0.01" value="${fixed}" placeholder="0.00"></td>
+        <td class="row-actions"><button class="remove"><i class="fas fa-times"></i> Remove</button></td>`;
+      tbody.appendChild(tr);
+      tr.querySelector('.remove').addEventListener('click',()=>{tr.remove();});
+    }
+
+    function gather(){
+      return Array.from(tbody.querySelectorAll('tr')).map(r=>{
+        return {
+          name: r.querySelector('.name').value.trim()||'Unknown',
+          days: Number(r.querySelector('.days').value)||0,
+          spent: Number(r.querySelector('.spent').value)||0,
+          fixed: Number(r.querySelector('.fixed').value)||0
+        };
+      });
+    }
+
+    // ====================================================
+    // === SAVE AND LOAD DATA FUNCTIONS (USING localStorage) ===
+    // ====================================================
+
+    const STORAGE_KEY = 'royalMessData';
+
+    function saveData(){
+        try {
+            const data = {
+                members: gather(),
+                reportTitle: reportTitle.value,
+                splitMode: splitMode.value,
+                manualTotal: manualTotal.value
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            console.log('Data saved to localStorage successfully.');
+            alert('Data saved successfully!');
+        } catch (e) {
+            console.error('Error saving data to localStorage:', e);
+            alert('Error: Could not save data. Your browser may be in private mode.');
+        }
+    }
+
+    function loadData(){
+        try {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                const data = JSON.parse(storedData);
+
+                // 1. Clear existing rows
+                tbody.innerHTML = '';
+
+                // 2. Load settings
+                reportTitle.value = data.reportTitle || '';
+                splitMode.value = data.splitMode || 'byDays';
+                manualTotal.value = data.manualTotal || '';
+
+                // 3. Load members
+                if (data.members && data.members.length > 0) {
+                    data.members.forEach(p => addRow(p.name, p.days, p.spent, p.fixed));
+                    console.log(`Loaded ${data.members.length} members.`);
+                    // Only alert if loaded via button click, not on auto-load
+                    if (event && event.type === 'click') {
+                       alert('Data loaded successfully!');
+                    }
+                } else {
+                    if (event && event.type === 'click') {
+                        alert('No members found in saved data. Loading defaults.');
+                    }
+                    loadDefaultData();
+                }
+                
+                // 4. Hide report as data changed
+                summaryBox.style.display = 'none';
+
+            } else {
+                // If this is the first time, load defaults 
+                if (tbody.children.length === 0) {
+                    loadDefaultData();
+                } else if (event && event.type === 'click') {
+                    alert('No saved data found in your browser.');
+                }
+            }
+        } catch (e) {
+            console.error('Error loading data from localStorage:', e);
+            alert('Error: Could not load data.');
+            loadDefaultData();
+        }
+    }
+
+    function loadDefaultData() {
+        if (tbody.children.length === 0) {
+             addRow('Farook', 30, 330, 0);
+             addRow('Anwar', 30, 630, 0);
+             addRow('Nasar', 0, 0, 30);
+        }
+    }
+
+    // ====================================================
+    // === EVENT LISTENERS & MAIN LOGIC ===
+    // ====================================================
+
+    // Initial Data Load on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadData();
+    });
+
+    loadDataBtn.addEventListener('click', loadData);
+    saveDataBtn.addEventListener('click', saveData);
+
+    addRowBtn.addEventListener('click',()=>addRow('',30,0,0));
+    clearBtn.addEventListener('click',()=>{
+      if(confirm('Are you sure you want to clear all members and settings? (Saved data is not affected until you save again)')) {
+        tbody.innerHTML=''; 
+        reportTitle.value = 'Royal Mess Report - 2025';
+        splitMode.value = 'byDays';
+        manualTotal.value = '';
+        summaryBox.style.display='none';
+      }
+    });
+
+    calcBtn.addEventListener('click',()=>{
+      const people = gather();
+      if(!people.length){ 
+        alert('Please add at least one member.'); 
+        return; 
+      }
+
+      // 1. Calculate Total Spent
+      const sumIndividualSpent = people.reduce((s,p)=>s+p.spent,0);
+      const finalTotalSpent = manualTotal.value ? Number(manualTotal.value) : sumIndividualSpent;
+
+      // 2. Identify Fixed Income (Deductions)
+      const fixedPeople = people.filter(p => p.fixed > 0);
+      const sharedPeople = people.filter(p => p.fixed <= 0);
+
+      const totalFixedEarnings = fixedPeople.reduce((s,p)=>s+p.fixed,0);
+      
+      // 3. Net Amount to split among regular members
+      let netSharedAmount = finalTotalSpent - totalFixedEarnings;
+      
+      // Safety check: if net amount is negative (fixed charges cover everything)
+      if(netSharedAmount < 0) netSharedAmount = 0;
+
+      // 4. Calculate Rate
+      const totalSharedDays = sharedPeople.reduce((s,p)=>s+p.days,0);
+      const totalSharedCount = sharedPeople.length;
+
+      let rate = 0;
+      let rateUnit = '';
+
+      if(splitMode.value === 'byDays'){
+        rate = totalSharedDays > 0 ? (netSharedAmount / totalSharedDays) : 0;
+        rateUnit = 'per day';
+      } else {
+        rate = totalSharedCount > 0 ? (netSharedAmount / totalSharedCount) : 0;
+        rateUnit = 'per person';
+      }
+
+      // Update Logic Display in Report
+      logicTotal.textContent = finalTotalSpent.toFixed(2);
+      logicFixed.textContent = totalFixedEarnings.toFixed(2);
+      logicNet.textContent = netSharedAmount.toFixed(2);
+      logicDays.textContent = splitMode.value === 'byDays' ? totalSharedDays : totalSharedCount + ' (people)';
+      logicRate.textContent = rate.toFixed(2);
+
+      // 5. Generate Report Rows
+      reportTbody.innerHTML='';
+      let sumBalances = 0;
+      let sumCharged = 0;
+
+      people.forEach(p=>{
+        let charge = 0;
+        let chargeType = '';
+
+        if(p.fixed > 0){
+          charge = p.fixed;
+          chargeType = 'Fixed';
+        } else {
+          charge = (splitMode.value === 'byDays') ? (rate * p.days) : rate;
+          chargeType = (splitMode.value === 'byDays') ? `${p.days} days @ ${rate.toFixed(2)}` : 'Equal Split';
+        }
+
+        const balance = p.spent - charge;
+        sumBalances += balance;
+        sumCharged += charge;
+
+        // Balance display with badges
+        const balColor = balance >= 0 ? '#10b981' : '#ef4444';
+        const balText = balance >= 0 ? `Get ${balance.toFixed(2)}` : `Pay ${Math.abs(balance).toFixed(2)}`;
+        const badgeClass = balance >= 0 ? 'status-get' : 'status-pay';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>${p.days}</td>
+          <td>AED ${p.spent.toFixed(2)}</td>
+          <td style="font-size:13px;color:#64748b">${chargeType}</td>
+          <td><strong>AED ${charge.toFixed(2)}</strong></td>
+          <td><span class="status-badge ${badgeClass}">${balText}</span></td>`;
+        reportTbody.appendChild(tr);
+      });
+
+      // Footer Totals
+      titlePreview.textContent = reportTitle.value || 'Royal Mess Report - 2025';
+      subtitlePreview.textContent = `Generated on ${new Date().toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      })}`;
+      
+      totalSpentEl.textContent = `AED ${finalTotalSpent.toFixed(2)}`;
+      totalChargedEl.textContent = `AED ${sumCharged.toFixed(2)}`;
+      
+      const displayBal = Math.abs(sumBalances) < 0.1 ? '0.00' : sumBalances.toFixed(2);
+      totalBalancesEl.innerHTML = `<span style="color: ${sumBalances >= 0 ? '#10b981' : '#ef4444'}">AED ${displayBal}</span>`;
+
+      summaryBox.style.display = 'block';
+      
+      // Scroll to report
+      summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // === Automatically save data after calculation
+      saveData();
+      // ===============================================
+    });
+
+    // ----------------------------------------------------
+    // Export Functions (Download Image, Share Text, CSV, PDF)
+    // ----------------------------------------------------
+    document.getElementById('downloadImg').addEventListener('click',()=>{
+      const node = document.querySelector('#reportCard');
+      html2canvas(node, {scale:2, backgroundColor: "#ffffff"}).then(canvas=>{
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url; 
+        a.download = (reportTitle.value.replace(/\s+/g, '-')||'mess-report')+'.png';
+        a.click();
+      });
+    });
+
+    document.getElementById('shareText').addEventListener('click',()=>{
+      const rows = Array.from(reportTbody.querySelectorAll('tr'));
+      if(!rows.length) return;
+
+      let t = `*${reportTitle.value}*\n`;
+      t += `📅 Generated: ${new Date().toLocaleDateString()}\n`;
+      t += `💰 Total Spent: ${logicTotal.textContent} AED\n`;
+      t += `⚖️ Fixed Deductions: ${logicFixed.textContent} AED\n`;
+      t += `📊 Rate: ${logicRate.textContent} AED / day\n`;
+      t += `\n👥 *Member Balances:*\n`;
+      
+      rows.forEach(r=>{
+        const cells = r.querySelectorAll('td');
+        const name = cells[0].textContent;
+        const bal = cells[5].textContent;
+        t += `• ${name}: ${bal}\n`;
+      });
+      
+      t += `\n📈 *Summary:*\n`;
+      t += `Total Charged: ${totalChargedEl.textContent}\n`;
+      t += `Net Balance: ${totalBalancesEl.textContent}\n`;
+      t += `\n_Report generated via Mess Calculator_`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(t)}`;
+      window.open(url, '_blank');
+    });
+
+    document.getElementById('copyCsv').addEventListener('click',()=>{
+      const rows = Array.from(reportTbody.querySelectorAll('tr'));
+      if(!rows.length) return;
+      
+      let csv = 'Name,Days,Spent (AED),Charge Type,Final Charge (AED),Balance\n';
+      rows.forEach(r=>{
+        const cols = Array.from(r.querySelectorAll('td')).map(td=>{
+          let text = td.innerText;
+          // Remove badge styling if present
+          text = text.replace('Get ', '').replace('Pay ', '-');
+          return `"${text}"`;
+        });
+        csv += cols.join(',') + '\n';
+      });
+      
+      // Add totals row
+      csv += `Totals,,${totalSpentEl.textContent.replace('AED ', '')},,${totalChargedEl.textContent.replace('AED ', '')},${totalBalancesEl.textContent.replace(/<[^>]*>/g, '').replace('AED ', '')}`;
+      
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; 
+      a.download = (reportTitle.value.replace(/\s+/g, '-')||'mess-report')+'.csv'; 
+      a.click();
+    });
+
+    // PDF Download Function (UPDATED FOR COLOR)
+    document.getElementById('downloadPdf').addEventListener('click', function() {
+        const reportTitleText = reportTitle.value || 'Royal Mess Report - 2025';
+        const node = document.querySelector('#reportCard');
+
+        // 1. Use html2canvas to render the styled HTML content into a canvas/image
+        html2canvas(node, {
+            scale: 2, // Higher scale for better quality in PDF
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const imgData = canvas.toDataURL('image/jpeg', 1.0); // Convert canvas to JPEG data URL
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Calculate dimensions
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            
+            // Image dimensions in the PDF
+            const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 0; // Y position on PDF
+
+            // 2. Add the canvas image to the PDF
+            // Check if content fits one page
+            if (imgHeight < pdfHeight) {
+                pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, imgHeight);
+            } else {
+                // If content is too long, split it across multiple pages
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeight);
+                    heightLeft -= pdfHeight;
+                    
+                    // Add new page if content remains
+                    if (heightLeft >= 0) {
+                        pdf.addPage();
+                    }
+                }
+            }
+
+            // 3. Save PDF
+            pdf.save((reportTitleText.replace(/\s+/g, '-') || 'mess-report') + '.pdf');
+            
+            alert('Full-color PDF generated successfully!');
+        }).catch(error => {
+            console.error('Error generating PDF with html2canvas:', error);
+            alert('Failed to generate color PDF. Check the console for details.');
+        });
+    });
+
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      // Ctrl+Enter to calculate
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        calcBtn.click();
+      }
+      
+      // Ctrl+Plus to add row
+      if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=')) {
+        e.preventDefault();
+        addRowBtn.click();
+      }
+    });
+
+
+    // ----------------------------------------------------
+    // === PWA LOGIC (Service Worker) ===
+    // ----------------------------------------------------
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // 1. Define the Service Worker script content
+        const swScriptContent = `
+          const CACHE_NAME = 'royal-mess-calc-v3-single';
+          const urlsToCache = [
+            '/', // Caches the main HTML file (important if hosted under root)
+            '/FAROOK.html', // Caches the file by name
+            '/icon-192.jpg', // Your custom icon
+            '/icon-512.jpg', // Your custom icon
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+            'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+          ];
+
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => {
+                console.log('Opened cache (single file)');
+                // Caching the icons here
+                return cache.addAll(urlsToCache).catch(e => console.warn('Cache failed for some files:', e));
+              })
+            );
+          });
+
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(
+              caches.match(event.request).then((response) => {
+                if (response) {
+                  return response;
+                }
+                return fetch(event.request);
+              })
+            );
+          });
+
+          self.addEventListener('activate', (event) => {
+            const cacheWhitelist = [CACHE_NAME];
+            event.waitUntil(
+              caches.keys().then((cacheNames) => {
+                return Promise.all(
+                  cacheNames.map((cacheName) => {
+                    if (cacheWhitelist.indexOf(cacheName) === -1) {
+                      return caches.delete(cacheName);
+                    }
+                  })
+                );
+              })
+            );
+          });
+        `;
+
+        // 2. Create a Blob (in-memory file) for the Service Worker
+        const swBlob = new Blob([swScriptContent], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+
+        // 3. Register the Blob URL as the Service Worker
+        navigator.serviceWorker.register(swUrl, { scope: '/' })
+          .then((registration) => {
+            console.log('ServiceWorker registration successful (Blob URL)');
+          })
+          .catch((error) => {
+            console.error('ServiceWorker registration failed:', error);
+          });
+      });
+    }
+
+</script>
+</body>
+</html>
